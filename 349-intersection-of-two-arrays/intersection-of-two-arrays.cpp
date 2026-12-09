@@ -1,18 +1,42 @@
 class Solution {
 public:
-    vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
-        
-        unordered_set<int>st1(begin(nums1),end(nums1));
 
-        vector<int>res;
+    bool binarySearch(vector<int>&nums,int key){
 
-        for(int &el : nums2){
-            if(st1.find(el) != st1.end()){
-                res.push_back(el);
-                st1.erase(el);
+        int l = 0, r = nums.size()-1;
+
+        while(l<=r){
+
+            int mid = (l+r)/2;
+
+            if(nums[mid] == key){
+                return true;
+            }
+            else if(nums[mid] < key){
+                l = mid+1;
+            }
+            else{
+                r = mid-1;
             }
         }
+
+        return false;
+    }
+    vector<int> intersection(vector<int>& nums1, vector<int>& nums2) {
         
+
+        sort(begin(nums1),end(nums1));
+       
+        unordered_set<int>st;
+
+        for(int &num : nums2){
+            if(binarySearch(nums1,num)){
+                st.insert(num);
+            }
+        }
+       
+        vector<int>res(begin(st),end(st));
+
         return res;
     }
 };
