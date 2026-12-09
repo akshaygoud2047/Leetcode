@@ -4,14 +4,15 @@ public:
         
         unordered_set<int>st1(begin(nums1),end(nums1));
 
-        unordered_set<int>st2;
+        vector<int>res;
 
         for(int &el : nums2){
             if(st1.find(el) != st1.end()){
-                st2.insert(el);
+                res.push_back(el);
+                st1.erase(el);
             }
         }
-        vector<int>res(begin(st2),end(st2));
+        
         return res;
     }
 };
